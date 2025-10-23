@@ -1,0 +1,16 @@
+﻿@model IEnumerable<MiniEcommerce.Models.Product>
+
+<h2>Products</h2>
+@foreach (var p in Model)
+{
+    <div style="border:1px solid #ccc; padding:10px; margin:10px; width:200px;">
+        <img src="@p.ImageUrl" width="150" /><br />
+        <b>@p.Name</b><br />
+        Price: @p.Price<br />
+        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+            <input type="hidden" name="id" value="@p.Id" />
+            <input type="number" name="qty" value="1" min="1" />
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+}
